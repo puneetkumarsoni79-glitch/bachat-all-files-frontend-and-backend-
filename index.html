@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Bachat - Smart Savings</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div id="auth-page" class="landing" style="z-index: 2000;">
+        <div class="welcome-content">
+            <div class="logo-circle">B</div>
+            <h1 id="auth-title">Welcome to Bachat</h1>
+            <p id="auth-subtitle">Secure your financial data</p>
+            <div class="input-group" style="margin-bottom: 20px;">
+                <input type="email" id="auth-email" placeholder="Email" style="width: 80%; padding: 12px; margin: 5px; border-radius: 10px; border: none;">
+                <input type="password" id="auth-pass" placeholder="Password" style="width: 80%; padding: 12px; margin: 5px; border-radius: 10px; border: none;">
+            </div>
+            <button class="btn primary large" onclick="handleAuth()" id="auth-btn">Login</button>
+            <p style="margin-top: 15px; font-size: 14px;">
+                <span id="toggle-msg">New User?</span> 
+                <a href="javascript:void(0)" onclick="toggleAuthMode()" id="toggle-link" style="color: #2563eb; font-weight: bold;">Create Account</a>
+            </p>
+        </div>
+    </div>
+
+    <div id="landing-page" class="landing" style="display:none;">
+        <div class="welcome-content">
+            <div class="logo-circle">B</div>
+            <h1 id="welcome-title">Welcome to Bachat</h1>
+            <p id="welcome-desc">Your personal assistant for smart savings in ₹ (INR).</p>
+            <div class="lang-select-container">
+                <select id="lang-selector" onchange="changeLanguage()">
+                    <option value="en">English</option>
+                    <option value="hi">Hindi (हिंदी)</option>
+                    <option value="te">Telugu (తెలుగు)</option>
+                </select>
+            </div>
+            <button class="btn primary large" onclick="enterApp()" id="start-btn">Start Saving</button>
+        </div>
+    </div>
+
+    <div id="main-app" class="container" style="display:none;">
+        <header>
+            <div class="title-section">
+                <h1 id="app-title">Bachat Overview</h1>
+                <p id="current-month" style="background: #2563eb; color: white; padding: 4px 12px; border-radius: 20px; display: inline-block;">March 2026</p>
+            </div>
+            <div class="actions">
+                <button class="btn secondary" onclick="backToLanguage()" id="btn-lang-change" style="border: 1px solid #2563eb; color: #2563eb;">🌐 Language</button>
+                <button class="btn secondary" onclick="logout()" id="btn-logout" style="background: #ef4444; color: white; border: none;">Logout</button>
+                <button class="btn secondary" onclick="exportToCSV()" id="btn-export">Export CSV</button>
+                <button class="btn secondary" onclick="toggleConfigModal()" id="btn-config">Configure Month</button>
+                <button class="btn primary" onclick="toggleExpenseModal()" id="btn-add">+ Add Expense</button>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+            <div class="card"><span>📁</span><p id="lbl-income">Expected Income</p><h2 id="display-income">₹0</h2></div>
+            <div class="card"><span>📉</span><p id="lbl-spent">Total Spent</p><h2 id="display-spent">₹0</h2></div>
+            <div class="card"><span>🎯</span><p id="lbl-goal">Savings Goal</p><h2 id="display-goal">₹0</h2></div>
+            <div class="card safe" id="safe-card"><span>🛡️</span><p id="lbl-safe">Safe to Spend</p><h2 id="display-safe">₹0</h2></div>
+        </section>
+
+        <section class="main-content">
+            <div class="left-panel">
+                <div class="chart-container card">
+                    <h3 id="lbl-chart">Spending Breakdown</h3>
+                    <canvas id="spendingChart"></canvas>
+                </div>
+                
+                <div class="bills-container card">
+                    <h3 id="lbl-bills">Bill & Insurance Setup 📝</h3>
+                    <div id="bill-alert-msg"></div>
+                    <div class="bill-setup-form">
+                        <select id="bill-setup-type">
+                            <option value="Water Bill">Water Bill</option>
+                            <option value="Gas Bill">Gas Bill</option>
+                            <option value="Electricity">Electricity</option>
+                            <option value="Health Insurance">Health Insurance</option>
+                            <option value="Life Insurance">Life Insurance</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <input type="number" id="bill-setup-day" placeholder="Due Day (1-31)">
+                        <button class="btn secondary small" onclick="saveBillReminder()" id="btn-set-bill">Set</button>
+                    </div>
+                    <ul id="bill-list"></ul>
+                </div>
+            </div>
+
+            <div class="transactions-container card">
+                <h3 id="lbl-recent">Recent Transactions</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr id="table-head"><th>Date</th><th>Description</th><th>Category</th><th>Amount</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="transaction-list"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="config-modal" class="modal">
+        <div class="modal-content">
+            <h3 id="modal-config-title">Configure Month (₹)</h3>
+            <input type="number" id="input-income" class="nav-input" placeholder="Monthly Income in ₹">
+            <input type="number" id="input-goal" class="nav-input" placeholder="Savings Goal in ₹">
+            <button class="btn primary" onclick="saveConfig()" id="btn-save-config">Save Settings</button>
+            <button class="btn text" onclick="toggleConfigModal()" id="btn-cancel-config">Cancel</button>
+        </div>
+    </div>
+
+    <div id="expense-modal" class="modal">
+        <div class="modal-content">
+            <h3 id="modal-exp-title">Add Expense</h3>
+            <input type="date" id="exp-date" class="nav-input">
+            <input type="text" id="exp-desc" class="nav-input" placeholder="Description">
+            <select id="exp-cat" onchange="checkOther(this.value)">
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Bills">Bills</option>
+                <option value="Insurance">Insurance</option>
+                <option value="Utilities">Utilities</option>
+                <option value="Other">Other</option>
+            </select>
+            <input type="text" id="exp-custom-cat" class="nav-input" placeholder="Custom Category Name" style="display:none;">
+            <input type="number" id="exp-amt" class="nav-input" placeholder="Amount (₹)">
+            <button class="btn primary" onclick="addExpense()" id="btn-add-final">Add</button>
+            <button class="btn text" onclick="toggleExpenseModal()" id="btn-cancel-exp">Cancel</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

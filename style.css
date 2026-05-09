@@ -1,0 +1,164 @@
+/* =========================================
+   TERA ORIGINAL CSS (AS IT IS)
+   ========================================= */
+:root {
+    --primary: #111827;
+    --accent: #2563eb;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --bg: #f9fafb;
+}
+
+body { 
+    font-family: 'Inter', sans-serif; 
+    background: var(--bg); 
+    margin: 0; 
+    overflow-x: hidden; 
+    -webkit-tap-highlight-color: transparent; 
+}
+
+.landing {
+    position: fixed; inset: 0; background: var(--primary); color: white;
+    display: flex; justify-content: center; align-items: center; text-align: center; z-index: 1000;
+}
+
+.logo-circle {
+    width: 80px; height: 80px; background: var(--accent); border-radius: 20px;
+    display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: bold; margin: 0 auto 20px;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 15px; }
+
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 10px; }
+
+/* Dashboard Actions Alignment Fix */
+.actions { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 10px; 
+    align-items: center; 
+}
+
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
+
+.card { 
+    background: white; padding: 20px; border-radius: 16px; 
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); 
+}
+
+.main-content { display: grid; grid-template-columns: 1fr 2.5fr; gap: 20px; margin-top: 20px; }
+
+/* Bill Color Coding */
+.due-red { border-left: 5px solid var(--danger) !important; background: #fee2e2 !important; }
+.due-yellow { border-left: 5px solid var(--warning) !important; background: #fef3c7 !important; }
+.due-green { border-left: 5px solid var(--success) !important; background: #ecfdf5 !important; }
+
+/* Mobile Enhancements */
+@media (max-width: 850px) {
+    .main-content { grid-template-columns: 1fr; }
+    header { flex-direction: column; text-align: center; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; width: 100%; gap: 10px; }
+    .btn { flex: 1; min-width: 120px; font-size: 13px; padding: 10px; }
+}
+
+.table-wrapper { overflow-x: auto; margin-top: 15px; -webkit-overflow-scrolling: touch; }
+
+table { width: 100%; border-collapse: collapse; min-width: 500px; }
+
+th, td { text-align: left; padding: 12px; border-bottom: 1px solid #f3f4f6; }
+
+.modal { 
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); 
+    align-items: center; justify-content: center; z-index: 3000; padding: 20px; 
+}
+
+.modal-content { 
+    background: white; padding: 25px; border-radius: 20px; width: 100%; 
+    max-width: 400px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box; 
+}
+
+.btn { border: none; cursor: pointer; border-radius: 10px; padding: 12px 20px; font-weight: 600; transition: 0.2s; text-align: center; }
+.primary { background: var(--accent); color: white; }
+.secondary { background: white; border: 1px solid #ddd; }
+
+
+/* =========================================
+   EXTRA PROFESSIONAL & MOBILE UPDATES
+   (Inko add karne se app responsive ho jayegi)
+   ========================================= */
+
+/* Mobile Zoom Fix: 16px font prevents iOS auto-zoom on input focus */
+input, select, textarea {
+    font-size: 16px !important;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Horizontal Slide for Mobile Cards */
+@media (max-width: 480px) {
+    .stats-grid {
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        scroll-snap-type: x mandatory;
+        gap: 10px;
+    }
+    .stats-grid .card {
+        min-width: 160px;
+        scroll-snap-align: start;
+        flex-shrink: 0;
+    }
+    /* Hide scrollbar for stats-grid */
+    .stats-grid::-webkit-scrollbar { display: none; }
+}
+
+/* Smooth Transitions & Animations */
+.landing, .modal {
+    transition: opacity 0.3s ease;
+}
+
+.welcome-content {
+    animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Hover effects for a pro feel */
+.btn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+.card:hover {
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+}
+
+/* Touch friendly buttons */
+.btn, .logo-circle, select {
+    user-select: none;
+    cursor: pointer;
+}
+
+/* Fixed Table Slide for narrow screens */
+.table-wrapper {
+    border-radius: 12px;
+    border: 1px solid #eee;
+    background: #fff;
+}
+
+/* Configuration for Modal inputs to look better */
+.nav-input {
+    border: 1px solid #e2e8f0;
+    padding: 12px;
+    border-radius: 8px;
+    outline: none;
+}
+
+.nav-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
